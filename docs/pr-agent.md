@@ -1,8 +1,8 @@
 # PR-Agent — AI code review for the wildlifeai org
 
 Every enabled repo gets AI review on pull requests: an automatic review and
-description when a PR opens, and on-demand commands anyone can type in a PR
-comment. Runs on [PR-Agent](https://github.com/The-PR-Agent/pr-agent)
+description when a PR opens, and on-demand commands members and collaborators
+can type in a PR comment. Runs on [PR-Agent](https://github.com/The-PR-Agent/pr-agent)
 (community-owned, Apache 2.0) with **our own Google AI Studio (Gemini) key** —
 no subscription, only API usage, and AI Studio's free tier covers our PR volume.
 
@@ -49,7 +49,9 @@ Changing the model or the house rules for every repo = one edit here.
 | Comment `/improve` | Concrete code-improvement suggestions |
 | Comment `/ask <question>` | Answers about the PR, e.g. `/ask why change the retry logic?` |
 
-Anyone who can comment on the PR can trigger it.
+Comment commands run only for the repo's owner, organisation members and
+collaborators. A comment from any other account is skipped, because the run
+holds a write token and the API key.
 
 ## Per-repo overrides
 
@@ -118,5 +120,6 @@ Other ways to fit more of a PR in the budget:
   strongest Flash model (their own description points it at software
   engineering work). Fallbacks are 3.5 Flash then 3.1 Flash Lite — rate limits
   are per-model, so a 429 on one still leaves the others.
-- **Model pinning:** the reusable workflow tracks `The-PR-Agent/pr-agent@main`;
-  pin to a release tag once we're happy with behaviour.
+- **Action pinning:** the reusable workflow pins `The-PR-Agent/pr-agent` to a
+  commit SHA (v0.51.0). To upgrade, change the SHA and the version comment
+  together.
